@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nagakshetra Siddhashram — Naga Kshetram, Jodugullapalem, Visakhapatnam</title>
+<meta name="description" content="A scroll through the Naga Kshetram on the Visakhapatnam shore, from the sky down to the shrine. Preview build for the ashram.">
+<meta name="theme-color" content="#070a14">
+<link rel="preload" as="image" href="assets/shrine-wide-1500.jpg">
+<style>
+:root{
+  --ink:#070a14;
+  --ink2:#0c1020;
+  --gold:#e8c37a;
+  --gold-dim:#b9954f;
+  --sand:#f2e6cf;
+  --ember:#c8552f;
+  --paper:#f6efe2;
+  --paper-ink:#241c14;
+  --serif:Georgia,'Noto Serif Telugu','Nirmala UI','Gautami',serif;
+  --sans:'Helvetica Neue',Arial,'Noto Sans Telugu',sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto}
+body{margin:0;background:var(--ink);color:var(--sand);font-family:var(--serif);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+
+/* ---------- stage ---------- */
+#stage{position:relative;height:720vh}
+#stage-inner{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.layer{position:absolute;inset:0;pointer-events:none}
+
+.sky-night{background:
+  radial-gradient(120% 90% at 50% 8%, #1a2242 0%, #0d1226 42%, #070a14 78%);}
+.sky-dawn{background:
+  radial-gradient(90% 70% at 50% 88%, #f4c778 0%, #e0904f 22%, #a8546a 48%, #3a2a52 72%, #131834 100%);
+  opacity:0;mix-blend-mode:screen}
+.sea{position:absolute;left:-10%;right:-10%;top:62%;height:60%;
+  background:linear-gradient(180deg,#25405c 0%,#12243a 40%,#0a1524 100%);
+  opacity:0;filter:saturate(.9)}
+.sea:after{content:'';position:absolute;left:0;right:0;top:0;height:3px;
+  background:linear-gradient(90deg,transparent,rgba(255,226,170,.85),transparent);
+  filter:blur(1px);animation:shimmer 9s ease-in-out infinite}
+@keyframes shimmer{0%,100%{opacity:.35;transform:scaleX(.96)}50%{opacity:.9;transform:scaleX(1)}}
+
+.cloud{position:absolute;border-radius:50%;filter:blur(60px);opacity:0;
+  background:radial-gradient(closest-side,rgba(255,240,214,.62),rgba(255,226,186,.22) 48%,transparent 70%)}
+#stars{position:absolute;inset:0;width:100%;height:100%}
+
+.plate{position:absolute;inset:0;opacity:0;will-change:opacity}
+.plate .bg{position:absolute;inset:-10%;background-size:cover;background-position:center;
+  filter:blur(46px) brightness(.34) saturate(1.15);transform:scale(1.06)}
+.plate img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:scale(1.04);will-change:transform}
+.plate.warm .bg{filter:blur(46px) brightness(.30) saturate(1.2) sepia(.25)}
+.plate.warm:before{content:'';position:absolute;inset:0;z-index:1;
+  background:radial-gradient(80% 60% at 50% 78%,rgba(200,85,47,.28),transparent 70%);mix-blend-mode:screen}
+.plate:after{content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(7,10,20,.55) 0%,rgba(7,10,20,0) 26%,rgba(7,10,20,.1) 55%,rgba(7,10,20,.86) 100%)}
+.vignette{position:absolute;inset:0;background:radial-gradient(120% 100% at 50% 45%,transparent 42%,rgba(4,6,12,.72) 100%)}
+.grain{position:absolute;inset:0;opacity:.055;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/></filter><rect width='120' height='120' filter='url(%23n)'/></svg>")}
+
+/* ---------- on-stage text ---------- */
+.hud{position:absolute;top:max(14px,env(safe-area-inset-top));left:0;right:0;text-align:center;
+  font-family:var(--sans);font-size:11px;letter-spacing:.34em;text-transform:uppercase;
+  color:rgba(242,230,207,.72);z-index:6}
+.hud b{display:block;font-family:var(--serif);font-size:15px;letter-spacing:.18em;color:var(--gold);margin-bottom:6px;text-transform:none}
+
+.cap{position:absolute;left:0;right:0;bottom:14vh;padding:0 26px;text-align:center;z-index:6;opacity:0;will-change:opacity}
+.cap h2{margin:0 0 10px;font-weight:400;font-size:clamp(26px,7.6vw,58px);line-height:1.08;letter-spacing:.02em;
+  text-shadow:0 2px 26px rgba(0,0,0,.65)}
+.cap h2 .te{display:block;font-size:.56em;letter-spacing:.06em;color:var(--gold);margin-bottom:.35em}
+.cap p{margin:0 auto;max-width:34ch;font-size:clamp(13px,3.5vw,17px);line-height:1.55;
+  color:rgba(242,230,207,.84);text-shadow:0 1px 14px rgba(0,0,0,.7)}
+.cap .tag{display:inline-block;margin-top:14px;font-family:var(--sans);font-size:10px;letter-spacing:.22em;
+  text-transform:uppercase;color:rgba(242,230,207,.5);border:1px solid rgba(242,230,207,.22);
+  border-radius:99px;padding:5px 12px}
+
+.bar{position:absolute;right:14px;top:18vh;bottom:18vh;width:1px;background:rgba(242,230,207,.18);z-index:6}
+.bar i{position:absolute;left:-3px;top:0;width:7px;height:7px;border-radius:50%;background:var(--gold);
+  box-shadow:0 0 12px rgba(232,195,122,.8)}
+.scrollhint{position:absolute;left:0;right:0;bottom:max(22px,env(safe-area-inset-bottom));text-align:center;
+  font-family:var(--sans);font-size:10px;letter-spacing:.3em;text-transform:uppercase;
+  color:rgba(242,230,207,.55);z-index:6;transition:opacity .4s}
+.scrollhint span{display:block;margin:8px auto 0;width:1px;height:26px;
+  background:linear-gradient(var(--gold),transparent);animation:drop 2.4s ease-in-out infinite}
+@keyframes drop{0%{transform:translateY(-6px);opacity:0}40%{opacity:1}100%{transform:translateY(10px);opacity:0}}
+
+/* ---------- flow ---------- */
+#flow{position:relative;background:var(--paper);color:var(--paper-ink);padding:0 0 0}
+.wrap{max-width:880px;margin:0 auto;padding:0 22px}
+.lead{padding:74px 0 8px}
+.eyebrow{font-family:var(--sans);font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:#8a6f45;margin:0 0 18px}
+.lead h2{font-weight:400;font-size:clamp(27px,6.6vw,44px);line-height:1.16;margin:0 0 20px;letter-spacing:-.01em}
+.lead p{font-size:clamp(15px,4vw,17.5px);line-height:1.62;margin:0 0 16px;max-width:62ch}
+.lead p.small{font-size:14px;color:#5c4c38}
+
+.draft{display:flex;gap:12px;align-items:flex-start;margin:26px 0 0;padding:14px 16px;
+  border:1px solid #d8c9a8;border-left:3px solid var(--ember);background:#fbf5e8;border-radius:4px}
+.draft b{font-family:var(--sans);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ember);display:block;margin-bottom:5px}
+.draft p{margin:0;font-size:13.5px;line-height:1.5;color:#4a3d2c}
+
+.facts{display:grid;gap:1px;background:#ddd0b4;border:1px solid #ddd0b4;margin:44px 0 0}
+.facts div{background:var(--paper);padding:16px 18px}
+.facts dt{font-family:var(--sans);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#8a6f45;margin:0 0 6px}
+.facts dd{margin:0;font-size:15.5px;line-height:1.5}
+.facts dd a{color:#7a4a1c}
+@media(min-width:720px){.facts{grid-template-columns:1fr 1fr}}
+
+section.blk{padding:64px 0 0}
+section.blk h3{font-weight:400;font-size:clamp(21px,5vw,29px);margin:0 0 8px}
+section.blk .sub{margin:0 0 26px;font-size:14px;color:#6b5a44;max-width:56ch;line-height:1.55}
+
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gal figure{margin:0;background:#eadfc9;border-radius:3px;overflow:hidden}
+.gal figure.wide{grid-column:1/-1}
+.gal img{width:100%;height:auto;object-fit:cover;aspect-ratio:4/5}
+.gal figure.wide img{aspect-ratio:4/3}
+.gal figcaption{padding:9px 11px 11px;font-size:11.5px;line-height:1.45;color:#5c4c38;font-family:var(--sans)}
+.gal figcaption b{display:block;color:var(--paper-ink);font-size:12px;letter-spacing:.02em;margin-bottom:2px;font-weight:600}
+
+.slots{display:grid;gap:10px;margin:0}
+.slot{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border:1px dashed #c3ad84;border-radius:4px;background:#fbf6ea}
+.slot .n{font-family:var(--sans);font-size:11px;letter-spacing:.1em;color:#a8865a;min-width:22px}
+.slot b{display:block;font-size:14.5px;font-weight:600;margin-bottom:3px}
+.slot span{font-size:12.5px;color:#6b5a44;line-height:1.45;font-family:var(--sans)}
+
+.visit{margin:64px 0 0;background:var(--ink2);color:var(--sand);border-radius:6px;padding:34px 26px}
+.visit h3{font-weight:400;font-size:clamp(21px,5vw,28px);margin:0 0 18px}
+.visit dl{display:grid;gap:18px;margin:0}
+.visit dt{font-family:var(--sans);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-dim);margin:0 0 5px}
+.visit dd{margin:0;font-size:15px;line-height:1.55;color:rgba(242,230,207,.9)}
+.visit a{color:var(--gold)}
+.visit .cta{display:inline-flex;align-items:center;gap:9px;margin-top:22px;padding:11px 18px;border:1px solid rgba(232,195,122,.45);
+  border-radius:99px;color:var(--gold);text-decoration:none;font-family:var(--sans);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+
+footer{margin-top:64px;padding:30px 0 46px;border-top:1px solid #ddd0b4;font-family:var(--sans);
+  font-size:11.5px;line-height:1.7;color:#7a6a53}
+footer b{color:var(--paper-ink)}
+footer .src{margin-top:12px;font-size:10.5px;color:#94836a}
+
+/* portrait screens: full-bleed cover, no letterbox */
+@media (max-aspect-ratio: 1/1){
+  .plate img{object-fit:cover;object-position:center 50%}
+  .plate .bg{opacity:.35}
+}
+/* landscape screens: photo on the right, words on the left */
+@media (min-aspect-ratio: 1/1){
+  .plate img{width:56%;left:auto;right:0;object-fit:cover;object-position:center 40%}
+  .plate:after{background:linear-gradient(90deg,rgba(7,10,20,.92) 0%,rgba(7,10,20,.62) 40%,rgba(7,10,20,.06) 62%,rgba(7,10,20,.30) 100%)}
+  .cap{left:7%;right:auto;bottom:auto;top:50%;transform:translateY(-50%);text-align:left;width:42%;max-width:540px;padding:0}
+  .cap h2{font-size:clamp(34px,4.4vw,60px)}
+  .cap p{font-size:clamp(14px,1.35vw,18px);margin:0;max-width:36ch}
+  .hud{text-align:left;left:7%}
+  .bar{right:auto;left:calc(7% + 0px);top:auto;bottom:9vh;height:1px;width:12vw;background:rgba(242,230,207,.2)}
+  .bar i{top:-3px;left:0;transition:none}
+}
+
+@media(prefers-reduced-motion:reduce){
+  #stage{height:auto}
+  #stage-inner{position:relative;height:auto;padding:12vh 0 8vh}
+  .plate{position:relative;opacity:1;margin:0 0 10px}
+  .plate img{transform:none;aspect-ratio:3/4}
+  .cap{position:relative;opacity:1;bottom:auto;margin:0 0 26px}
+  .cloud,.sea{display:none}
+  .bar,.scrollhint{display:none}
+}
+</style>
+</head>
+<body>
+
+<div id="stage">
+  <div id="stage-inner">
+    <div class="layer sky-night"></div>
+    <canvas class="layer" id="stars"></canvas>
+    <div class="layer sky-dawn" id="dawn"></div>
+    <div class="layer" id="clouds"></div>
+    <div class="layer sea" id="sea"></div>
+
+    <div class="plate" data-in="0.24" data-out="0.48">
+      <div class="bg" style="background-image:url(https://itprior-innovations.github.io/naga-kshetram-demo/img/shrine.webp)"></div>
+      <img src="https://itprior-innovations.github.io/naga-kshetram-demo/img/shrine.webp" alt="The dirt path up to the Naga Kshetram shrine, under a spreading tree, the gold vimana ahead">
+    </div>
+    <div class="plate" data-in="0.44" data-out="0.64">
+      <div class="bg" style="background-image:url(https://itprior-innovations.github.io/naga-kshetram-demo/img/p4.webp)"></div>
+      <img loading="lazy" src="https://itprior-innovations.github.io/naga-kshetram-demo/img/p4.webp" alt="A black stone naga idol with painted markings on a polished granite platform, a red curtain behind it">
+    </div>
+    <div class="plate" data-in="0.60" data-out="0.78">
+      <div class="bg" style="background-image:url(https://itprior-innovations.github.io/naga-kshetram-demo/img/s1.webp)"></div>
+      <img loading="lazy" src="https://itprior-innovations.github.io/naga-kshetram-demo/img/s1.webp" alt="A tall black Shivalingam under a bamboo and pole canopy, hills and trees behind">
+    </div>
+    <div class="plate" data-in="0.74" data-out="0.90">
+      <div class="bg" style="background-image:url(https://itprior-innovations.github.io/naga-kshetram-demo/img/p1.webp)"></div>
+      <img loading="lazy" src="https://itprior-innovations.github.io/naga-kshetram-demo/img/p1.webp" alt="A Shivalingam with marigold and a second black idol behind it, under an open canopy on the hilltop">
+    </div>
+    <div class="plate warm" data-in="0.86" data-out="1.4">
+      <div class="bg" style="background-image:url(https://itprior-innovations.github.io/naga-kshetram-demo/img/s2.webp)"></div>
+      <img loading="lazy" src="https://itprior-innovations.github.io/naga-kshetram-demo/img/s2.webp" alt="The shrine from the front: orange octagonal mandapam, gold vimana, the kumkum-covered naga idol on the step">
+    </div>
+
+    <div class="layer vignette"></div>
+    <div class="layer grain"></div>
+
+    <div class="hud"><b>నాగ క్షేత్రం</b>Nagakshetra Siddhashram · Jodugullapalem</div>
+    <div class="bar"><i id="dot"></i></div>
+
+    <div class="cap" data-in="-1" data-out="0.10">
+      <h2><span class="te">నాగ క్షేత్రం</span>Naga Kshetram</h2>
+      <p>A scroll from the sky down to the shore, where the shrine stands above the Bay of Bengal.</p>
+      <span class="tag">Preview build</span>
+    </div>
+    <div class="cap" data-in="0.10" data-out="0.24">
+      <h2>Above the clouds</h2>
+      <p>The descent, as the ashram asks it to be told: from the sky to the temple.</p>
+    </div>
+    <div class="cap" data-in="0.24" data-out="0.48">
+      <h2>The path up</h2>
+      <p>Up the dirt path from Beach Road, under the tree, to the gold vimana of the shrine.</p>
+    </div>
+    <div class="cap" data-in="0.44" data-out="0.64">
+      <h2>The Naga</h2>
+      <p>Naga Devatha under the red drape, on the platform the devotees circle.</p>
+    </div>
+    <div class="cap" data-in="0.60" data-out="0.78">
+      <h2>The lingams</h2>
+      <p>Shiva and the twelve jyotirlingas on the open hilltop, under bamboo and sky.</p>
+    </div>
+    <div class="cap" data-in="0.74" data-out="0.90">
+      <h2>The offering</h2>
+      <p>Marigold on the lingam, the naga behind it. This is what a morning here looks like.</p>
+    </div>
+    <div class="cap" data-in="0.86" data-out="1.4">
+      <h2>Nagakshetra Siddhashram</h2>
+      <p>The name the ashram is being given for this site. The place itself is below.</p>
+    </div>
+
+    <div class="scrollhint" id="hint">Scroll<span></span></div>
+  </div>
+</div>
+
+<div id="flow">
+  <div class="wrap">
+    <div class="lead">
+      <p class="eyebrow">The place</p>
+      <h2>Naga Kshetram, on the beach road below Kailasagiri.</h2>
+      <p>A Naga temple on the Visakhapatnam shore at Jodugullapalem, on Beach Road in Visalakshi Nagar. The hilltop holds Shiva and the twelve jyotirlingas under an open bamboo canopy; the shrine below holds the Naga. On Maha Shivaratri the shore here draws devotees in lakhs.</p>
+      <p class="small">The guru Sivendra met on 7 December is the peethadhipati of the Visakha Naga Kshetram. This page is the first build of the ashram's 3D scroll site, made from real photographs of the shrine.</p>
+
+      <div class="draft">
+        <div>
+          <b>Preview build — not the live ashram page</b>
+          <p>Every photograph on this page is a real photo of the shrine, shot on a phone at midday. Nothing here is AI-generated. The wide, aerial, night and guru portraits the design needs do not exist yet: those slots are listed at the bottom and marked on the page.</p>
+        </div>
+      </div>
+
+      <dl class="facts">
+        <div><dt>Place</dt><dd>Naga Devatha Temple (Naga Kshetram), Beach Road, Visalakshi Nagar, Jodugullapalem, Visakhapatnam 530043</dd></div>
+        <div><dt>On the map</dt><dd>Q932+99P, near Kailasagiri, on the coast road</dd></div>
+        <div><dt>Peethadhipati</dt><dd>Yogi Prabhakar</dd></div>
+        <div><dt>Gate board hours</dt><dd>6:00–12:00 and 17:00–20:00, as painted at the entrance</dd></div>
+      </dl>
+    </div>
+
+    <section class="blk">
+      <h3>What the real photographs show</h3>
+      <p class="sub">All from the same visit, midday light, phone camera. They are the honest raw material for this build, and the site uses only these.</p>
+      <div class="gal">
+        <figure class="wide"><img loading="lazy" src="https://itprior-innovations.github.io/naga-kshetram-demo/img/shrine.webp" alt="The path up to the shrine"><figcaption><b>The path up</b>The dirt path from Beach Road, under the tree, the gold vimana ahead. The best arrival frame we have.</figcaption></figure>
+        <figure><img loading="lazy" src="https://itprior-innovations.github.io/naga-kshetram-demo/img/s2.webp" alt="The shrine front"><figcaption><b>The shrine</b>Orange octagonal mandapam, gold vimana, the kumkum and turmeric naga on the step.</figcaption></figure>
+        <figure><img loading="lazy" src="https://itprior-innovations.github.io/naga-kshetram-demo/img/p4.webp" alt="The naga idol"><figcaption><b>The Naga</b>Black naga on granite, red curtain behind. The strongest single subject on the site.</figcaption></figure>
+        <figure><img loading="lazy" src="https://itprior-innovations.github.io/naga-kshetram-demo/img/s1.webp" alt="Lingam under the bamboo canopy"><figcaption><b>The lingam under bamboo</b>The hilltop and the sky, with the shade-net poles cutting the frame.</figcaption></figure>
+        <figure><img loading="lazy" src="https://itprior-innovations.github.io/naga-kshetram-demo/img/p1.webp" alt="Lingam with marigold"><figcaption><b>The lingam with marigold</b>Close and warm, but the foreground is the offering, not the shrine.</figcaption></figure>
+        <figure><img loading="lazy" src="https://itprior-innovations.github.io/naga-kshetram-demo/img/p2.webp" alt="Stone relief of the goddess"><figcaption><b>The goddess stone</b>A carved relief against green. Railing bars and PVC pipes run through the shot.</figcaption></figure>
+        <figure><img loading="lazy" src="https://itprior-innovations.github.io/naga-kshetram-demo/img/p3.webp" alt="Trishul with damaru"><figcaption><b>The trishul and damaru</b>Clean against blue sky; the street lamp is in frame.</figcaption></figure>
+        <figure class="wide"><img loading="lazy" src="https://itprior-innovations.github.io/naga-kshetram-demo/img/mural.webp" alt="Mural on the shrine wall"><figcaption><b>The wall mural</b>Painted on the compound wall: the lingams, the trident, the hill. Useful texture for the ashram section.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="blk">
+      <h3>What the ashram must send</h3>
+      <p class="sub">Nine slots. Phone photos are fine if they are shot at the right hour. Each one is a frame the scroll cannot fake.</p>
+      <div class="slots">
+        <div class="slot"><span class="n">01</span><div><b>The shrine, from the beach side, at first light</b><span>Whole octagonal shrine with the gold vimana, sea behind the camera, 6:00–6:45 am. Three shots: wide, mid, close.</span></div></div>
+        <div class="slot"><span class="n">02</span><div><b>Aerial of the shrine and the shoreline</b><span>60–80 m above the hilltop, shrine in the lower third, sea line across the top. This is the frame the descent lands on.</span></div></div>
+        <div class="slot"><span class="n">03</span><div><b>The shrine at night, lamps lit</b><span>After 6:30 pm, from the entrance path, oil lamps and the vimana lit. No phone flash.</span></div></div>
+        <div class="slot"><span class="n">04</span><div><b>The Naga, clean</b><span>Straight on, red drape full frame, no railing or pipe in shot. Low angle so the idol fills the height.</span></div></div>
+        <div class="slot"><span class="n">05</span><div><b>The lingam row at sunrise</b><span>From the far end of the platform, all lingams in a line, low sun behind them.</span></div></div>
+        <div class="slot"><span class="n">06</span><div><b>The guru, portrait</b><span>Yogi Prabhakar facing the sea, half body, plain background, morning. Written permission for the site.</span></div></div>
+        <div class="slot"><span class="n">07</span><div><b>A ritual moment</b><span>Abhishekam or kumkum archana on the Naga, priest's hands in frame, no faces of devotees without consent.</span></div></div>
+        <div class="slot"><span class="n">08</span><div><b>The entrance path from Beach Road</b><span>Walking up from the road, shrine board visible, morning shade.</span></div></div>
+        <div class="slot"><span class="n">09</span><div><b>One continuous clip, 30–40 seconds</b><span>Walking from Beach Road up to the shrine, phone held steady or gimbal. This replaces the AI footage in the scroll.</span></div></div>
+      </div>
+    </section>
+
+    <section class="blk">
+      <h3>What the page still needs from the ashram</h3>
+      <p class="sub">Kept off the page until confirmed, so nothing is published that the ashram has not said.</p>
+      <div class="slots">
+        <div class="slot"><span class="n">A</span><div><b>The name to publish</b><span>Is it "Nagakshetra Siddhashram" as Sivendra heard it, or another spelling the guru uses?</span></div></div>
+        <div class="slot"><span class="n">B</span><div><b>Timings and weekly days</b><span>The gate board says 6–12 and 5–8. The guru's visiting days and hours for darshan are separate.</span></div></div>
+        <div class="slot"><span class="n">C</span><div><b>Contact and donation</b><span>One phone number for WhatsApp enquiries, and the UPI or QR the ashram wants for donations.</span></div></div>
+        <div class="slot"><span class="n">D</span><div><b>The guru's own account of the ashram</b><span>What it teaches, who may come, what a visitor should bring. Written or recorded by him, not written by us.</span></div></div>
+      </div>
+    </section>
+
+    <div class="visit">
+      <h3>Finding it</h3>
+      <dl>
+        <div><dt>Address</dt><dd>Naga Devatha Temple, Beach Road, Visalakshi Nagar, Jodugullapalem, Visakhapatnam 530043</dd></div>
+        <div><dt>Landmark</dt><dd>On the coast road below Kailasagiri, at the Jodugullapalem board</dd></div>
+        <div><dt>Gate board</dt><dd>6:00–12:00, 17:00–20:00</dd></div>
+      </dl>
+      <a class="cta" href="https://www.google.com/maps/search/?api=1&amp;query=Naga+Devatha+Temple+Beach+Road+Visalakshi+Nagar+Jodugullapalem+Visakhapatnam" target="_blank" rel="noopener">Open in Maps</a>
+    </div>
+
+    <footer>
+      <b>Preview build by IT Prior Innovations</b> for the Naga Kshetram ashram, Visakhapatnam.<br>
+      Photographs: real phone photos of the shrine, December 2026, served from the Naga Kshetram demo site on this account. No AI imagery on this page.<br>
+      <div class="src">Place and address: the temple's Google Maps listing as published on templesocial.in and yappe.in. Maha Shivaratri crowds, the twelve jyotirlingas and the Shani idol: News18 Telugu, 13 February 2026. Yogi Prabhakar as peethadhipati of the Visakha Naga Kshetram: A1tv Telugu, 8 November 2024. The ashram name is not published anywhere we could find, so it is not stated as fact.</div>
+    </footer>
+  </div>
+</div>
+
+<script>
+(function(){
+  var stage=document.getElementById('stage');
+  var dawn=document.getElementById('dawn');
+  var sea=document.getElementById('sea');
+  var dot=document.getElementById('dot');
+  var hint=document.getElementById('hint');
+  var plates=[].slice.call(document.querySelectorAll('.plate'));
+  var caps=[].slice.call(document.querySelectorAll('.cap'));
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // stars
+  var cv=document.getElementById('stars');
+  function stars(){
+    var dpr=Math.min(window.devicePixelRatio||1,2);
+    cv.width=Math.floor(innerWidth*dpr); cv.height=Math.floor(innerHeight*dpr);
+    var g=cv.getContext('2d'); g.scale(dpr,dpr);
+    g.clearRect(0,0,innerWidth,innerHeight);
+    var n=Math.round(innerWidth*innerHeight/5200);
+    for(var i=0;i<n;i++){
+      var x=Math.random()*innerWidth, y=Math.random()*innerHeight*0.78;
+      var r=Math.random()*1.25+0.15, a=Math.random()*0.7+0.15;
+      g.beginPath(); g.arc(x,y,r,0,6.2832); g.fillStyle='rgba(255,246,226,'+a+')'; g.fill();
+    }
+  }
+  if(!reduced){stars(); addEventListener('resize',function(){stars();layout();});}
+
+  // clouds
+  var cl=document.getElementById('clouds');
+  var cloudData=[[-18,16,150,34],[30,10,170,40],[-10,40,160,36],[46,44,150,32]];
+  var cloudEls=cloudData.map(function(c,i){
+    var d=document.createElement('div'); d.className='cloud';
+    d.style.left=c[0]+'%'; d.style.top=c[1]+'%'; d.style.width=c[2]+'vw'; d.style.height=c[3]+'vh';
+    d.dataset.k=i; cl.appendChild(d); return d;
+  });
+
+  function clamp(v,a,b){return v<a?a:v>b?b:v}
+  function ease(t){return t*t*(3-2*t)}
+
+  function progress(){
+    var rect=stage.getBoundingClientRect();
+    var total=stage.offsetHeight-innerHeight;
+    if(total<=0) return 0;
+    return clamp(-rect.top/total,0,1);
+  }
+
+  function layout(){
+    if(reduced) return;
+    var p=progress();
+    dawn.style.opacity=clamp((p-0.06)/0.26,0,1)*0.95;
+    sea.style.opacity=clamp((p-0.22)/0.22,0,1);
+    sea.style.transform='translateY('+(1-clamp((p-0.22)/0.30,0,1))*12+'%)';
+    cloudEls.forEach(function(el,i){
+      var k=i%2?1:-1;
+      el.style.opacity=clamp((p-0.05)/0.14,0,1)*clamp(1-(p-0.22)/0.20,0,1)*0.75;
+      el.style.transform='translate3d('+(k*(1-p)*22+i*3)+'%,'+(-(p-0.1)*80)+'%,0)';
+    });
+    plates.forEach(function(pl){
+      var a=parseFloat(pl.dataset.in), b=parseFloat(pl.dataset.out);
+      var t=(p-a)/(b-a);
+      var o=0;
+      if(t>0){ o=Math.min(t/0.22,(1-t)/0.22,1); if(t>=1) o=0; }
+      o=clamp(o,0,1);
+      pl.style.opacity=o;
+      var img=pl.querySelector('img');
+      if(img) img.style.transform='scale('+(1.10-0.10*clamp(t,0,1))+') translateY('+(0.6-clamp(t,0,1)*0.6)+'%)';
+    });
+    caps.forEach(function(c){
+      var a=parseFloat(c.dataset.in), b=parseFloat(c.dataset.out);
+      var t=(p-a)/(b-a);
+      var o=0;
+      if(t>0){ o=Math.min(t/0.14,(1-t)/0.14,1); if(t>=1) o=0; }
+      c.style.opacity=clamp(o,0,1);
+    });
+    if(window.matchMedia('(min-aspect-ratio: 1/1)').matches){dot.style.top='-3px';dot.style.left=(p*100)+'%';}
+    else{dot.style.left='-3px';dot.style.top=(p*100)+'%';}
+    hint.style.opacity=p>0.02?0:1;
+  }
+
+  var raf=null;
+  function onScroll(){ if(raf) return; raf=requestAnimationFrame(function(){raf=null;layout();}); }
+  addEventListener('scroll',onScroll,{passive:true});
+  layout();
+})();
+</script>
+</body>
+</html>
